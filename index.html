@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Interview Question Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Interview question generator">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Interview Prep Studio</p>
+            <h1>AI Interview Question Generator</h1>
+          </div>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </header>
+
+        <section class="generator-layout">
+          <form class="control-panel" id="generatorForm">
+            <div class="field-group">
+              <label for="role">Job role</label>
+              <input id="role" name="role" type="text" value="Frontend Developer" placeholder="e.g. Data Analyst" required />
+            </div>
+
+            <div class="field-group">
+              <label for="skills">Skills or topics</label>
+              <textarea id="skills" name="skills" rows="4" placeholder="React, JavaScript, accessibility, testing">React, JavaScript, accessibility, testing</textarea>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="experience">Experience</label>
+                <select id="experience" name="experience">
+                  <option value="entry">Entry level</option>
+                  <option value="mid" selected>Mid level</option>
+                  <option value="senior">Senior level</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty" name="difficulty">
+                  <option value="easy">Easy</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="questionCount">Questions</label>
+                <input id="questionCount" name="questionCount" type="number" min="3" max="20" value="8" />
+              </div>
+              <div class="field-group">
+                <label for="interviewRound">Round</label>
+                <select id="interviewRound" name="interviewRound">
+                  <option value="screening">Screening</option>
+                  <option value="technical" selected>Technical</option>
+                  <option value="managerial">Managerial</option>
+                  <option value="final">Final round</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset>
+              <legend>Question types</legend>
+              <label><input type="checkbox" name="types" value="technical" checked /> Technical</label>
+              <label><input type="checkbox" name="types" value="behavioral" checked /> Behavioral</label>
+              <label><input type="checkbox" name="types" value="scenario" checked /> Scenario</label>
+              <label><input type="checkbox" name="types" value="coding" /> Coding</label>
+            </fieldset>
+
+            <button class="primary-action" type="submit">Generate Questions</button>
+          </form>
+
+          <section class="results-panel" aria-live="polite">
+            <div class="results-header">
+              <div>
+                <p class="eyebrow">Generated Set</p>
+                <h2 id="resultTitle">Frontend Developer Interview</h2>
+              </div>
+              <div class="actions">
+                <button type="button" id="copyBtn" title="Copy questions">Copy</button>
+                <button type="button" id="downloadBtn" title="Download questions">Download</button>
+              </div>
+            </div>
+            <div class="summary-strip" id="summaryStrip"></div>
+            <ol class="question-list" id="questionList"></ol>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
